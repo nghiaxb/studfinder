@@ -2,13 +2,13 @@ const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const { parse, check, toCsv } = require("../skills/cases/scripts/cases.js");
+const { parse, check, toCsv } = require("../skills/test-cases/scripts/cases.js");
 
 const file = (cases, coverage = "- all → #1") => `# T\n\n## Coverage\n${coverage}\n\n## Cases\n\n### Cart\n\n${cases}\n`;
 const ONE = "#### 1. Cart – add\nTags: REQ-1\nGiven: an empty cart.\n1. Press \"Add\".\n- [ ] The cart shows 1 item.\nWhere: https://staging.example.test/cart";
 
 test("the example in format.md passes the checker", () => {
-  const doc = fs.readFileSync(path.join(__dirname, "../skills/cases/references/format.md"), "utf8");
+  const doc = fs.readFileSync(path.join(__dirname, "../skills/test-cases/references/format.md"), "utf8");
   const example = doc.match(/```markdown\r?\n([\s\S]*?)```/)[1].replace("→ #4", "→ #2");
   const r = check(example);
   assert.deepStrictEqual([r.count, r.errors, r.warnings], [2, [], []]);

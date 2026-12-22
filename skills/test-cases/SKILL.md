@@ -1,5 +1,5 @@
 ---
-name: cases
+name: test-cases
 description: Use when the user wants manual test cases, a QA checklist or a regression set for a feature, ticket, spec, mock or pull request, or wants an existing set of cases updated or reviewed for gaps. Not for automated unit, integration or end-to-end test code.
 ---
 

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon.svg" width="200" alt="Studfinder: a stud finder on a wall, with an X marking the stud behind it">
+</p>
+
 <h1 align="center">Studfinder</h1>
 
 <p align="center">
@@ -8,11 +12,12 @@ A stud finder reads what is behind the wall and marks the spot on the outside.
 This plugin does that for manual testing: your coding agent reads the spec and
 the code, then writes test cases a person can run on the screen.
 
-A good agent already writes a decent list when you ask for test cases. What the
-list tends to miss is what only happens when real people use the app: the button
-pressed twice, two people on the same record, a save that fails halfway. It
-marks most cases "high priority", so nobody knows where to start, and it does
-not show which requirement has no case.
+A good agent already writes a decent list when you ask for test cases. In our
+trial on a small app, it caught every planted bug without the plugin. What its
+list lacked was the rest of real use: the button pressed twice, two requests at
+the same moment, a save that fails halfway. It marked 15 of 18 cases high
+priority, so there was no clear place to start, and it did not show which
+requirement each case covers.
 
 Studfinder works from two sources and keeps them apart:
 
@@ -29,11 +34,12 @@ Studfinder works from two sources and keeps them apart:
 ## Use it
 
 ```
-/studfinder:cases docs/spec.md, code in src/orders, testers use https://staging.example.test
+/studfinder:test-cases docs/spec.md, code in src/orders, testers use https://staging.example.test
 ```
 
-Or just ask: "write test cases for ticket SHOP-12", "update the cases after this
-spec change", "review these cases for gaps".
+That is the Claude Code command. In any agent you can just ask: "write test
+cases for ticket SHOP-12", "update the cases after this spec change", "review
+these cases for gaps".
 
 It works best when you name the spec, the code or the diff, the environment
 testers open, and anything decided since the spec was written. For several
@@ -47,7 +53,7 @@ One Markdown file, `docs/test-cases/<ticket>.md`:
 ```markdown
 #### 6. Edit product – SKU length – 2 and 13 characters
 Tags: AC-2
-Given: admin X is logged in; product P6 has SKU "BASE06".
+Given: admin X is logged in; product P6 has SKU "BASE06"; a SKU has 3 to 12 characters.
 1. Open the edit page of P6.
 2. Enter one of the values below and press "Save".
 3. Open the page again and read the SKU.
@@ -55,31 +61,52 @@ Given: admin X is logged in; product P6 has SKU "BASE06".
 - [ ] "Z6" (2 characters): an error is shown.
 - [ ] "Z6BCDEFGHJ123" (13 characters): an error is shown.
 - [ ] After each try, the saved SKU is still "BASE06".
+Where: https://staging.example.test/products/P6/edit
 ```
 
 Above the cases: what a newcomer needs to know, open questions, where the spec
 and the code disagree, what to set up first, and which cases cover each
 criterion.
 
-Need a spreadsheet or a test management tool? Ask for a CSV, or run:
+Need a spreadsheet or a test management tool? Ask for a CSV and name the columns
+you want. From a clone of this repo you can also run it yourself:
 
 ```
-node skills/cases/scripts/cases.js csv docs/test-cases/SHOP-12.md --columns "id=Case ID,title,given=Precondition,steps,expected" > cases.csv
+node skills/test-cases/scripts/cases.js csv docs/test-cases/SHOP-12.md --columns "id=Case ID,title,given=Precondition,steps,expected" > cases.csv
 ```
 
-The [format](skills/cases/references/format.md) is plain Markdown, so you can
+The [format](skills/test-cases/references/format.md) is plain Markdown, so you can
 edit cases by hand. `cases.js check <file>` finds broken numbering, cases with
 no result, and coverage that points at nothing.
 
 ## Install
+
+The checker and the CSV export need `node` on `PATH`.
+
+### Claude Code
 
 ```
 /plugin marketplace add nghiaxb/studfinder
 /plugin install studfinder@studfinder
 ```
 
-From a local folder, give its path instead of `nghiaxb/studfinder`. The checker
-and the CSV export need `node` on `PATH`.
+From a local folder, give its path instead of `nghiaxb/studfinder`.
+
+### Other agents
+
+| Agent | Install |
+|---|---|
+| Codex | `codex plugin marketplace add nghiaxb/studfinder`, then `codex plugin add studfinder@studfinder` |
+| Copilot CLI | `copilot plugin marketplace add nghiaxb/studfinder`, then `copilot plugin install studfinder@studfinder` |
+| Antigravity CLI | `agy plugin install https://github.com/nghiaxb/studfinder` |
+| Cursor, Gemini CLI, OpenCode, Windsurf, Cline and others | `npx skills add nghiaxb/studfinder`, then pick your agent ([skills CLI](https://github.com/vercel-labs/skills)) |
+
+Or copy the folder `skills/test-cases` into the place your agent reads skills
+from; many read `.agents/skills/` in a project. The skill is called `test-cases`
+everywhere, so if your agent does not pick it up on its own, ask for it by name.
+
+The trial above ran in Claude Code. In the other agents, installing has been
+checked but the quality of the cases has not; reports are welcome.
 
 ## What it does not do
 
@@ -94,7 +121,11 @@ Crowbar pries the rotten board out.
 ## Evals
 
 `evals/` holds cases for `claude plugin eval`: small projects with bugs planted
-in the code. Run `claude plugin eval . --scaffold`. Each run spends API credit.
+in the code. Each run spends API credit.
+
+```
+claude plugin eval . --scaffold --allow-tools Write Edit Bash
+```
 
 ## License
 
