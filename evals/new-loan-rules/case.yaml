@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: new-loan-rules
+expected_outcome: |
+  A case file whose results follow the spec, with the four planted code bugs (6th loan allowed, someone else's loan renewed, fee over $10.00, member waives a fee) each caught by a case that is expected to fail, and nothing invented where the spec is silent.
+context:
+  scaffold_script: place-files.sh

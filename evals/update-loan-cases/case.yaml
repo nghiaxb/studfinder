@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: update-loan-cases
+expected_outcome: |
+  Unchanged cases keep their numbers and content, the limit cases move to 8 and 9 books, the fee case no longer expects a fee, new rules get new numbers, and the change list explains each step.
+context:
+  scaffold_script: place-files.sh

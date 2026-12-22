@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "studfinder",
+  "description": "Manual test cases from your spec and code, for people who test by hand.",
+  "owner": { "name": "nghiaxb" },
+  "plugins": [
+    {
+      "name": "studfinder",
+      "source": "./",
+      "description": "Manual test cases from your spec and code, for people who test by hand.",
+      "category": "productivity"
+    }
+  ]
+}
