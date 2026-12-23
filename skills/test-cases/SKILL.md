@@ -5,7 +5,7 @@ description: Use when the user wants manual test cases, a QA checklist or a regr
 
 # Studfinder: manual test cases
 
-A stud finder reads what is behind the wall and marks the spot on the outside. Read the code to find limits, states, permissions and side effects, then write cases a person runs on the screen or through the API and judges by what they can see.
+A stud finder reads what is behind the wall and marks the spot on the outside. Derive white-box: read the code to find limits, states, permissions and side effects. Write black-box: a person runs each case on the screen or through the API and judges it by what they can see.
 
 **The code shows where to test. The spec decides what is right.**
 
