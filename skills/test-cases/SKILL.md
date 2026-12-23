@@ -33,7 +33,7 @@ A product rule that holds everywhere also counts as an oracle: a unique key, a c
 
 ## 2. Map the risks
 
-Keep a working list; each line ends in case numbers, *out of scope* or *not a risk here*, with the reason. Feed it from:
+Keep a working list; each line ends in case numbers, the automated test that already checks it, *out of scope* or *not a risk here*, with the reason. An automated test replaces the case only if it runs in the project's suite; each permission, money or data risk keeps one manual case. Feed it from:
 
 - the criteria from step 1;
 - risks the team already wrote down: a plan, known issues, past bugs;
