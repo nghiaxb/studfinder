@@ -79,6 +79,22 @@ The [format](skills/test-cases/references/format.md) is plain Markdown, so you c
 edit cases by hand. `cases.js check <file>` finds broken numbering, cases with
 no result, and coverage that points at nothing.
 
+## Techniques it uses
+
+The approach is gray-box: white-box to find what to test, black-box to write it.
+The agent reads the code for limits, states and side effects; the tester only
+needs the screen or the API.
+
+| Technique | How it is applied |
+|---|---|
+| Boundary value analysis | Just outside, on and just inside each limit: 3 to 12 gives 2, 3, 4, 11, 12, 13 |
+| Equivalence partitioning | One value from each kind of invalid input |
+| Decision table | Conditions that decide a result together; combinations merge only when the outcome and the risk are the same |
+| State transition | The states and transitions found in the spec and the code |
+| Error guessing | Pressed twice, Back and reload, a slow network, two tabs, very long text or HTML, only where the feature has that trait |
+| Regression | Features that share what the change touched, and data that existed before it |
+| Risk-based | `run first` goes to the main flows and at most one case per kind of risk: money, data, permission |
+
 ## Install
 
 The checker and the CSV export need `node` on `PATH`.
