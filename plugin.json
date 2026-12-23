@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "studfinder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Manual test cases from your spec and code, for people who test by hand. The code shows where it could break; the spec decides what is right.",
   "author": { "name": "nghiaxb", "url": "https://github.com/nghiaxb" },
   "homepage": "https://github.com/nghiaxb/studfinder",

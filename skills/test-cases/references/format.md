@@ -55,8 +55,8 @@ Leave out a section that would be empty; an update adds `## Changes`.
 - **A result** is one `- [ ]` line and one check, so a tester can tick it. A case that tries several values gives each value one line, plus one line for what must hold after every try.
 - **Short**: one action per step, one fact per result. A reason, or an instruction several cases repeat, goes once in the notes.
 - **For testers**: only what they do and see, named as the screen names it; no endpoints, class names or database columns. A case that needs those is tagged `needs help`.
-- **Where**: a URL on the environment the tester opens, plus record IDs or a payload. Never `localhost`. Unknown host or ID: a visible `<placeholder>` and a line under *Before running*.
-- **Coverage**: one line per acceptance criterion, then the team's written risks left without a case. When the spec has no IDs, number its criteria `AC-1`, `AC-2`.
+- **Where**: a URL on the environment the tester opens, plus record IDs or a payload. Never `localhost` or production. Unknown host or ID: a visible `<placeholder>` and a line under *Before running*.
+- **Coverage**: one line per acceptance criterion, ending in case numbers, the automated test (`→ covered by test/code.test.js`) or a reason, then the team's written risks left without a case. When the spec has no IDs, number its criteria `AC-1`, `AC-2`.
 
 ## Tags
 

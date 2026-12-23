@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: booking-states
+expected_outcome: |
+  A case file that tries the forbidden status changes, including those on a booking another feature put on hold, and catches the two planted bugs there; tries HTML in the title and deals with keyboard use of the dialog; leaves the title length to the automated test; and never sends a tester to the live site.
+context:
+  scaffold_script: place-files.sh
